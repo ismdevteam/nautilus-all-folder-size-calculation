@@ -16,6 +16,7 @@ This extension adds complete folder size calculation to Nautilus file manager wi
 
 - **Debian GNU/Linux 11 (bullseye)** with GNOME 3.38.5 and GNOME nautilus 3.38.2
 - **Debian GNU/Linux 12 (bookworm)** with GNOME 43.9 and GNOME nautilus 43.2
+- **Debian GNU/Linux 13 (trixie)** with GNOME 48 and GNOME nautilus 48
 
 ## Requirements
 
@@ -123,7 +124,8 @@ Then restart Nautilus.
 2. **Install dependencies** (usually automatically handled but can be installed manually):
    ```bash
    sudo apt update
-   sudo apt install python3 python3-gi nautilus gir1.2-nautilus-3.0
+   sudo apt install python3 python3-gi python3-nautilus nautilus gir1.2-nautilus-3.0  # Debian 11/12
+   sudo apt install python3 python3-gi python3-nautilus nautilus gir1.2-nautilus-4.0  # Debian 13
    ```
 
 3. **Install the package**:

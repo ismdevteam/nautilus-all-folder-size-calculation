@@ -103,11 +103,16 @@ class FolderSizeInfoProvider(GObject.GObject, Nautilus.InfoProvider):
         except:
             return True
 
+    def _add_raw_size_attribute(self, file, size_mb):
+        """Adds numeric attribute for sorting; skipped on Nautilus 4 where the API was removed."""
+        if hasattr(file, "add_float_attribute"):
+            file.add_float_attribute("folder_size_raw", size_mb)
+
     def update_file_info(self, file):
         """Updates file information with size data."""
         if file.get_uri_scheme() != 'file':
             file.add_string_attribute('folder_size', gettext("N/A"))
-            file.add_float_attribute('folder_size_raw', 0.0)
+            self._add_raw_size_attribute(file, 0.0)
             return
         
         path = file.get_location().get_path()
@@ -118,19 +123,19 @@ class FolderSizeInfoProvider(GObject.GObject, Nautilus.InfoProvider):
             if path in self.size_cache and not self.is_folder_modified(path):
                 size_mb = self.size_cache[path]
                 file.add_string_attribute('folder_size', f"{size_mb:.4f} MB")
-                file.add_float_attribute('folder_size_raw', size_mb)
+                self._add_raw_size_attribute(file, size_mb)
             elif path not in self.calculating:
                 self.calculating.add(path)
                 try:
                     size_mb = self.get_folder_size_mb(path)
                     file.add_string_attribute('folder_size', f"{size_mb:.4f} MB")
-                    file.add_float_attribute('folder_size_raw', size_mb)
+                    self._add_raw_size_attribute(file, size_mb)
                 finally:
                     self.calculating.remove(path)
         else:
             size_mb = self.get_file_size_mb(file)
             file.add_string_attribute('folder_size', f"{size_mb:.4f} MB")
-            file.add_float_attribute('folder_size_raw', size_mb)
+            self._add_raw_size_attribute(file, size_mb)
 
 # Initialize gettext for translations
 def initialize_gettext():
