@@ -3,7 +3,7 @@ set -e
 
 # Configuration
 PACKAGE_NAME="nautilus-all-folder-size-calculation"
-VERSION="1.1"
+VERSION="1.2"
 MAINTAINER="ismdevteam <support@appism.ru>"
 DESCRIPTION="Nautilus extension that displays accurate folder sizes with smart caching"
 DEPENDS="python3, python3-gi, python3-nautilus, nautilus, gir1.2-nautilus-3.0 | gir1.2-nautilus-4.0"
@@ -138,7 +138,8 @@ chmod 755 "$BUILD_DIR/DEBIAN/prerm"
 cat > "$BUILD_DIR/usr/share/doc/$PACKAGE_NAME/changelog.Debian" <<EOL
 $PACKAGE_NAME ($VERSION) unstable; urgency=medium
 
-  * Add Debian 13 (trixie) compatibility: depend on gir1.2-nautilus-3.0 | gir1.2-nautilus-4.0
+  * Fix Size (MB) column sorting on Nautilus 4: space-padded integer MB strings
+    (custom column sorting uses strcmp, so values are right-justified to width 10)
   * Add missing python3-nautilus dependency
     - Features complete folder size calculation with smart caching
     - Proper integration with Nautilus file manager

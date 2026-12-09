@@ -122,19 +122,19 @@ class FolderSizeInfoProvider(GObject.GObject, Nautilus.InfoProvider):
         if file.is_directory():
             if path in self.size_cache and not self.is_folder_modified(path):
                 size_mb = self.size_cache[path]
-                file.add_string_attribute('folder_size', f"{size_mb:.4f} MB")
+                file.add_string_attribute('folder_size', f"{int(size_mb):10d} MB")
                 self._add_raw_size_attribute(file, size_mb)
             elif path not in self.calculating:
                 self.calculating.add(path)
                 try:
                     size_mb = self.get_folder_size_mb(path)
-                    file.add_string_attribute('folder_size', f"{size_mb:.4f} MB")
+                    file.add_string_attribute('folder_size', f"{int(size_mb):10d} MB")
                     self._add_raw_size_attribute(file, size_mb)
                 finally:
                     self.calculating.remove(path)
         else:
             size_mb = self.get_file_size_mb(file)
-            file.add_string_attribute('folder_size', f"{size_mb:.4f} MB")
+            file.add_string_attribute('folder_size', f"{int(size_mb):10d} MB")
             self._add_raw_size_attribute(file, size_mb)
 
 # Initialize gettext for translations
